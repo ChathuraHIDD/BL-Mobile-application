@@ -23,39 +23,35 @@ Future<void> main() async {
   } catch (e) {
     firebaseError = e;
   }
-
-  if (firebaseError != null) {
-    runApp(FirebaseSetupNeeded(error: firebaseError));
-    return;
-  }
+  final ready = firebaseError == null;
 
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider.value(value: settings),
       ChangeNotifierProvider.value(value: alarm),
-      ChangeNotifierProvider(create: (_) => AuthService()),
-      Provider(create: (_) => HistoryService()),
+      if (ready) ChangeNotifierProvider(create: (_) => AuthService()),
+      if (ready) Provider(create: (_) => HistoryService()),
     ],
-    child: const BatteryLabApp(),
+    child: BatteryLabApp(
+      home: ready ? null : FirebaseSetupNeeded(error: firebaseError),
+    ),
   ));
 }
 
 /// Shown only during development, before `flutterfire configure` has been run.
+/// The outage alarm still works on this screen.
 class FirebaseSetupNeeded extends StatelessWidget {
   const FirebaseSetupNeeded({super.key, required this.error});
   final Object error;
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          body: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Center(
-              child: Text(
-                'Firebase is not configured yet.\n\nRun `flutterfire configure` '
-                '(see README.md), then restart the app.\n\n$error',
-                textAlign: TextAlign.center,
-              ),
+  Widget build(BuildContext context) => Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Center(
+            child: Text(
+              'Firebase is not configured yet.\n\nRun `flutterfire configure` '
+              '(see README.md), then restart the app.\n\n$error',
+              textAlign: TextAlign.center,
             ),
           ),
         ),

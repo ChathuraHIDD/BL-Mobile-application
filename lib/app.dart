@@ -17,7 +17,11 @@ import 'theme/app_theme.dart';
 final navigatorKey = GlobalKey<NavigatorState>();
 
 class BatteryLabApp extends StatefulWidget {
-  const BatteryLabApp({super.key});
+  const BatteryLabApp({super.key, this.home});
+
+  /// Overrides the normal splash → login flow (used when Firebase isn't configured).
+  final Widget? home;
+
   @override
   State<BatteryLabApp> createState() => _BatteryLabAppState();
 }
@@ -65,7 +69,7 @@ class _BatteryLabAppState extends State<BatteryLabApp> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
-      home: const SplashScreen(next: AuthGate()),
+      home: widget.home ?? const SplashScreen(next: AuthGate()),
     );
   }
 }
