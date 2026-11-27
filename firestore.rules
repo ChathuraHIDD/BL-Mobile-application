@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Each user can only read and write their own profile and alert history.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'phone', 'createdAt'])
+        && (!('displayName' in request.resource.data)
+            || (request.resource.data.displayName is string
+                && request.resource.data.displayName.size() <= 80));
+
+      match /alerts/{alertId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(
+               ['title', 'message', 'sourceApp', 'receivedAt', 'acknowledgedAt', 'isTest'])
+          && (!('message' in request.resource.data)
+              || request.resource.data.message.size() <= 2000);
+      }
+    }
+  }
+}
