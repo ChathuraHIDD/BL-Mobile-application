@@ -21,5 +21,6 @@ def mark(size, text_rgb):
 bg = Image.new("RGBA", (1024,1024), (255,255,255,255)); bg.alpha_composite(mark(800, (17,17,17)))
 bg.convert("RGB").save(f"{out}/app_icon.png")
 mark(560, (17,17,17)).save(f"{out}/app_icon_foreground.png")
+mark(560, (255,255,255)).save(f"{out}/app_icon_foreground_dark.png")
 mark(900, (17,17,17)).resize((512,512), Image.LANCZOS).save(f"{out}/splash_mark.png")
 mark(900, (255,255,255)).resize((512,512), Image.LANCZOS).save(f"{out}/splash_mark_dark.png")
