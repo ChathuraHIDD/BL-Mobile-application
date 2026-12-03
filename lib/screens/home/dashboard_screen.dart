@@ -179,7 +179,14 @@ class _CheckTile extends StatelessWidget {
             color: done ? Brand.success : Brand.orange, size: 28),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(subtitle),
-        trailing: done ? null : FilledButton.tonal(onPressed: action, child: const Text('Allow')),
+        trailing: done
+            ? null
+            : FilledButton.tonal(
+                // The theme's buttons are full-width, which can't be laid out inside a ListTile.
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
+                onPressed: action,
+                child: const Text('Allow'),
+              ),
       );
 }
 

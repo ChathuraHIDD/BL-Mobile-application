@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -26,10 +25,10 @@ Future<void> _startWithLocalEmulators() async {
       projectId: 'demo-batterylab',
     ),
   );
-  // The Android emulator reaches the Mac's localhost at 10.0.2.2.
-  final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? '10.0.2.2' : 'localhost';
-  await FirebaseAuth.instance.useAuthEmulator(host, 9099);
-  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
+  // On Android, first run: adb reverse tcp:9099 tcp:9099 && adb reverse tcp:8080 tcp:8080
+  const host = '127.0.0.1';
+  await FirebaseAuth.instance.useAuthEmulator(host, 9099, automaticHostMapping: false);
+  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080, automaticHostMapping: false);
 }
 
 Future<void> main() async {
