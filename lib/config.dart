@@ -13,6 +13,10 @@ class AppConfig {
   /// phone users can sign in with a password. This address never receives mail.
   static const phoneEmailDomain = 'phone.batterylab.app';
   static const defaultCountryCode = '+94';
+
+  /// Phone sign-up sends SMS codes, which needs Firebase's paid Blaze plan.
+  /// Keep this false on the free Spark plan; set true after upgrading and enabling Phone sign-in.
+  static const phoneSignInEnabled = false;
 }
 
 class AlarmText {

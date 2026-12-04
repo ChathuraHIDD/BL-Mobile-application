@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "491119969948",
+    "project_id": "batterylab-app",
+    "storage_bucket": "batterylab-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491119969948:android:2a2513499437b11edbcf59",
+        "android_client_info": {
+          "package_name": "com.batterylab.power_alert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3xMEo41qtAUib5svyPwOMRPQ8PExNNrQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

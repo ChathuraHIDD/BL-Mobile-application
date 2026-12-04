@@ -58,62 +58,98 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Form(
               key: _form,
               child: AutofillGroup(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  const SizedBox(height: 12),
-                  const Center(child: BrandLogo(width: 250)),
-                  const SizedBox(height: 40),
-                  Text('Welcome back', style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 6),
-                  Text('Sign in to manage your outage alarm.', style: t.bodyMedium),
-                  const SizedBox(height: 24),
-                  SegmentedButton<LoginMethod>(
-                    segments: const [
-                      ButtonSegment(value: LoginMethod.email, label: Text('Email'), icon: Icon(Icons.alternate_email)),
-                      ButtonSegment(value: LoginMethod.phone, label: Text('Phone'), icon: Icon(Icons.phone_iphone_rounded)),
-                    ],
-                    selected: {_method},
-                    onSelectionChanged: (s) => setState(() => _method = s.first),
-                  ),
-                  const SizedBox(height: 20),
-                  if (_method == LoginMethod.email)
-                    TextFormField(
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      autofillHints: const [AutofillHints.email],
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                          labelText: 'Email address', prefixIcon: Icon(Icons.mail_outline_rounded)),
-                      validator: validateEmail,
-                    )
-                  else
-                    PhoneField(countryCode: _cc, number: _phone),
-                  const SizedBox(height: 14),
-                  PasswordField(
-                    controller: _password,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _submit(),
-                    validator: (v) => (v ?? '').isEmpty ? 'Enter your password' : null,
-                  ),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () => Navigator.push(context,
-                          MaterialPageRoute(builder: (_) => ForgotPasswordScreen(method: _method))),
-                      child: const Text('Forgot password?'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 12),
+                    const Center(child: BrandLogo(width: 250)),
+                    const SizedBox(height: 40),
+                    Text(
+                      'Welcome back',
+                      style: t.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  BusyButton(label: 'Sign in', onPressed: _submit),
-                  const SizedBox(height: 18),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    const Text("Don't have an account?"),
-                    TextButton(
-                      onPressed: () => Navigator.push(
-                          context, MaterialPageRoute(builder: (_) => SignUpScreen(initial: _method))),
-                      child: const Text('Create one'),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Sign in to manage your outage alarm.',
+                      style: t.bodyMedium,
                     ),
-                  ]),
-                ]),
+                    const SizedBox(height: 24),
+                    if (AppConfig.phoneSignInEnabled)
+                      SegmentedButton<LoginMethod>(
+                        segments: const [
+                          ButtonSegment(
+                            value: LoginMethod.email,
+                            label: Text('Email'),
+                            icon: Icon(Icons.alternate_email),
+                          ),
+                          ButtonSegment(
+                            value: LoginMethod.phone,
+                            label: Text('Phone'),
+                            icon: Icon(Icons.phone_iphone_rounded),
+                          ),
+                        ],
+                        selected: {_method},
+                        onSelectionChanged: (s) =>
+                            setState(() => _method = s.first),
+                      ),
+                    const SizedBox(height: 20),
+                    if (_method == LoginMethod.email)
+                      TextFormField(
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(
+                          labelText: 'Email address',
+                          prefixIcon: Icon(Icons.mail_outline_rounded),
+                        ),
+                        validator: validateEmail,
+                      )
+                    else
+                      PhoneField(countryCode: _cc, number: _phone),
+                    const SizedBox(height: 14),
+                    PasswordField(
+                      controller: _password,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _submit(),
+                      validator: (v) =>
+                          (v ?? '').isEmpty ? 'Enter your password' : null,
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ForgotPasswordScreen(method: _method),
+                          ),
+                        ),
+                        child: const Text('Forgot password?'),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    BusyButton(label: 'Sign in', onPressed: _submit),
+                    const SizedBox(height: 18),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Don't have an account?"),
+                        TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => SignUpScreen(initial: _method),
+                            ),
+                          ),
+                          child: const Text('Create one'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
